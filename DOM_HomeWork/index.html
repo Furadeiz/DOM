@@ -68,28 +68,12 @@
   <script>
     "use strict";
     // Код писать здесь
-// код для дебажа
-console.log("1. Скрипт запущен");
-
-const button = document.querySelector('.add-form-button');
-
-console.log("2. Кнопка:", button);
-
-button.addEventListener("click", () => {
-  console.log("3. Кнопка нажата!");
-});
-//
-
-
-
-    console.log("It works!");
-    const buttonBtn = document.querySelector('.add-form-button');
+    const button = document.querySelector('.add-form-button');
     const list = document.querySelector('.comments');
     const inputName = document.querySelector('.add-form-name');
     const inputComment = document.querySelector('.add-form-text');
 
     button.addEventListener("click", () => {
-      console.log("Кнопка нажата!");
 
       const name = inputName.value;
       const text = inputComment.value;
@@ -98,7 +82,7 @@ button.addEventListener("click", () => {
     const newLi = document.createElement('li');
     newLi.className = 'comment';
 
-    newLi.textContent = `
+    newLi.innerHTML = `
         <div class="comment-header">
             <div>${name}</div>
             <div>${new Date().toLocaleString()}</div>
