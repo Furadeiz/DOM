@@ -1,7 +1,6 @@
 import { commentsData } from './comments.js'
 import { sanitizeHTML } from './sanitize.js'
 import { initShowTextListeners } from './init_show.js'
-import { list, button } from './modules/events.js'
 
 const list = document.querySelector('.comments')
 
