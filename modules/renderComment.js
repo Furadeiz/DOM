@@ -1,3 +1,9 @@
+import {commentsData} from "./comments.js"
+import {sanitizeHTML} from "./sanitize.js"
+import {initShowTextListeners} from "./init_show.js"
+
+const list = document.querySelector('.comments');
+
 export const renderComment = () => {
     list.innerHTML = "";
 

@@ -1,3 +1,8 @@
+import {commentsData} from "./comments.js"
+
+
+const inputComment = document.querySelector('.add-form-text');
+
 export const initShowTextListeners = () => {
     const elementTextComments = document.querySelectorAll(".comment")
 
