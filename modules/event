@@ -1,0 +1,37 @@
+export const listClick = list.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const likeButton = event.target.closest('.like-button');
+
+    if (!likeButton) return; 
+    
+    const index = likeButton.dataset.index;
+
+    if (commentsData[index]) {
+        if (commentsData[index].isLiked) {
+            commentsData[index].isLiked = false;
+            commentsData[index].likes -= 1;
+        } else {
+            commentsData[index].isLiked = true;
+            commentsData[index].likes += 1;
+        }
+        renderComment();
+    }
+});
+
+export const buttonClick = button.addEventListener(`click`, () => {
+    const name = inputName.value.trim();
+    const text = inputComment.value.trim();
+
+    commentsData.push({
+        name : name,
+        data : new Date().toLocaleString().slice(0, -3),
+        text : text,
+        likes: 0,
+        isLiked : false,
+    });
+
+    inputName.value = "";
+    inputComment.value = "";
+
+    renderComment();
+});
