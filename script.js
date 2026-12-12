@@ -1,4 +1,4 @@
-
+import {renderComment} from "./modules/renderComment.js"
 
 
 
