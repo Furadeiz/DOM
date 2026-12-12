@@ -1,12 +1,12 @@
- export const sanitizeHTML = (str) => {
+const sanitizeHTML = (str) => {
     return str.replace(/[&<>"']/g, (char) => {
         const map = {
             '&': '&amp;',
             '<': '&lt;',
             '>': '&gt;',
             '"': '&quot;',
-            "'": '&#039;'
+            "'": '&#039;',
         }
-        return map[char];
-    });
+        return map[char]
+    })
 }

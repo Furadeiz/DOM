@@ -1,20 +1,22 @@
-import {commentsData} from "./comments.js"
-import {sanitizeHTML} from "./sanitize.js"
-import {initShowTextListeners} from "./init_show.js"
+import { commentsData } from './comments.js'
+import { sanitizeHTML } from './sanitize.js'
+import { initShowTextListeners } from './init_show.js'
 
-const list = document.querySelector('.comments');
+const list = document.querySelector('.comments')
 
 export const renderComment = () => {
-    list.innerHTML = "";
+    list.innerHTML = ''
 
-// переборка масива с данными
+    // переборка масива с данными
     commentsData.forEach((comment, index) => {
-        const li = document.createElement(`li`);
-        li.className = `comment`;
-        li.dataset.index = index;
+        const li = document.createElement(`li`)
+        li.className = `comment`
+        li.dataset.index = index
 
-//Тернарная проверка для проверки класса
-        const likeClass = comment.isLiked ? "like-button active-like" : "like-button";
+        //Тернарная проверка для проверки класса
+        const likeClass = comment.isLiked
+            ? 'like-button active-like'
+            : 'like-button'
 
         li.innerHTML = `
         <div class="comment-header" data-index="${index}">
@@ -31,7 +33,7 @@ export const renderComment = () => {
             </div>
         </div>
         `
-        list.appendChild(li);
-    });
-initShowTextListeners();
+        list.appendChild(li)
+    })
+    initShowTextListeners()
 }
