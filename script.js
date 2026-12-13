@@ -1,12 +1,21 @@
 import { renderComment } from './modules/renderComment.js'
-import { commentsData } from './modules/comments.js'
+import { commentsData, upDateCommentData } from './modules/comments.js'
 
 const button = document.querySelector('.add-form-button')
 const list = document.querySelector('.comments')
 const inputName = document.querySelector('.add-form-name')
 const inputComment = document.querySelector('.add-form-text')
 
-renderComment()
+// функция рендэра
+
+fetch(`https://wedev-api.sky.pro/api/v1/furadeiz/comments`)
+    .then((response) => {
+        return response.json()
+    })
+    .then((data) => {
+        upDateCommentData(data.comments)
+        renderComment()
+    })
 
 list.addEventListener('click', (event) => {
     event.stopPropagation()
@@ -32,16 +41,27 @@ button.addEventListener(`click`, () => {
     const name = inputName.value.trim()
     const text = inputComment.value.trim()
 
-    commentsData.push({
-        name: name,
-        data: new Date().toLocaleString().slice(0, -3),
-        text: text,
-        likes: 0,
-        isLiked: false,
+    fetch(`https://wedev-api.sky.pro/api/v1/furadeiz/comments`, {
+        method: 'POST',
+        body: JSON.stringify({ name, text }),
     })
+        .then((response) => {
+            return response.json()
+        })
+        .then(() => {
+            const newComment = {
+                author: { name: name },
+                text: text,
+                date: new Date().toLocaleString().slice(0, -3),
+                likes: 0,
+                isLiked: false,
+            }
 
-    inputName.value = ''
-    inputComment.value = ''
+            commentsData.push(newComment)
 
-    renderComment()
+            inputName.value = ''
+            inputComment.value = ''
+
+            renderComment()
+        })
 })
