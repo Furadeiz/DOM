@@ -1,4 +1,5 @@
 export const sanitizeHTML = (str) => {
+    if (typeof str !== 'string') return ''
     return str.replace(/[&<>"']/g, (char) => {
         const map = {
             '&': '&amp;',
