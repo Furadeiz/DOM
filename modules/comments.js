@@ -14,7 +14,6 @@ export const commentsData = [
     isLiked: true,
   },
 ];
-
 export const upDateCommentData = (newCommentData) => {
   commentsData.length = 0;
   commentsData.push(...newCommentData);
