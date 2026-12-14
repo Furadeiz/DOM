@@ -12,7 +12,7 @@ export const initShowTextListeners = () => {
 
             if (comment) {
                 if (event.target.closest('.like-button')) return
-                inputComment.value = `@${comment.name}`
+                inputComment.value = `@${comment.author.name}`
                 inputComment.focus()
             }
         })

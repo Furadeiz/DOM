@@ -8,14 +8,17 @@ const inputComment = document.querySelector('.add-form-text')
 
 // функция рендэра
 
-fetch(`https://wedev-api.sky.pro/api/v1/furadeiz/comments`)
-    .then((response) => {
-        return response.json()
-    })
-    .then((data) => {
-        upDateCommentData(data.comments)
-        renderComment()
-    })
+const loadComment = () => {
+    fetch(`https://wedev-api.sky.pro/api/v1/furadeiz/comments`)
+        .then((response) => {
+            return response.json()
+        })
+        .then((data) => {
+            upDateCommentData(data.comments)
+            renderComment()
+        })
+}
+loadComment()
 
 list.addEventListener('click', (event) => {
     event.stopPropagation()
@@ -55,19 +58,9 @@ button.addEventListener(`click`, () => {
             return response.json()
         })
         .then(() => {
-            const newComment = {
-                author: { name: name },
-                text: text,
-                date: new Date().toLocaleString().slice(0, -3),
-                likes: 0,
-                isLiked: false,
-            }
-
-            commentsData.push(newComment)
-
             inputName.value = ''
             inputComment.value = ''
 
-            renderComment()
+            loadComment()
         })
 })
