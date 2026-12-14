@@ -41,6 +41,12 @@ button.addEventListener(`click`, () => {
     const name = inputName.value.trim()
     const text = inputComment.value.trim()
 
+    if (!name || !text) {
+        inputName.style.border = !name ? '1px solid red' : ''
+        inputComment.style.border = !text ? '1px solid red' : ''
+        return
+    }
+
     fetch(`https://wedev-api.sky.pro/api/v1/furadeiz/comments`, {
         method: 'POST',
         body: JSON.stringify({ name, text }),
