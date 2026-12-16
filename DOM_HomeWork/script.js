@@ -1,5 +1,6 @@
 import { renderComment } from './modules/renderComment.js'
-import { commentsData, upDateCommentData } from './modules/comments.js'
+import { commentsData } from './modules/comments.js'
+import { loadCommentGet } from './modules/loadCommentGet.js'
 
 const button = document.querySelector('.add-form-button')
 const list = document.querySelector('.comments')
@@ -7,18 +8,7 @@ const inputName = document.querySelector('.add-form-name')
 const inputComment = document.querySelector('.add-form-text')
 
 // функция рендэра
-
-const loadComment = () => {
-    fetch(`https://wedev-api.sky.pro/api/v1/furadeiz/comments`)
-        .then((response) => {
-            return response.json()
-        })
-        .then((data) => {
-            upDateCommentData(data.comments)
-            renderComment()
-        })
-}
-loadComment()
+loadCommentGet()
 
 list.addEventListener('click', (event) => {
     event.stopPropagation()
@@ -50,6 +40,9 @@ button.addEventListener(`click`, () => {
         return
     }
 
+    button.disabled = true
+    button.textContent = 'Комментарий добавляется ...'
+
     fetch(`https://wedev-api.sky.pro/api/v1/furadeiz/comments`, {
         method: 'POST',
         body: JSON.stringify({ name, text }),
@@ -61,6 +54,14 @@ button.addEventListener(`click`, () => {
             inputName.value = ''
             inputComment.value = ''
 
-            loadComment()
+            loadCommentGet()
+        })
+        .catch((error) => {
+            console.error('Ошибка при отправке:', error)
+            alert('Не удалось добавить комментарий')
+        })
+        .finally(() => {
+            button.disabled = false
+            button.textContent = 'Написать'
         })
 })
