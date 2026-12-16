@@ -14,9 +14,13 @@ export const renderComment = () => {
     li.dataset.index = index;
 
     //Тернарная проверка для проверки класса
-    const likeClass = comment.isLiked
-      ? "like-button active-like"
-      : "like-button";
+    const likeClass = [
+      "like-button",
+      comment.isLiked ? "active-like" : "",
+      comment.isLikeLoading ? "loading-like" : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
 
     li.innerHTML = `
         <div class="comment-header" data-index="${index}">

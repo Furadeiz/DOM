@@ -1,6 +1,7 @@
 import { renderComment } from "./modules/renderComment.js";
-import { commentsData, upDateCommentData } from "./modules/comments.js";
+import { commentsData } from "./modules/comments.js";
 import { loadCommentGet } from "./modules/loadCommentGet.js";
+import { delay } from "./modules/delay.js";
 
 const button = document.querySelector(".add-form-button");
 const list = document.querySelector(".comments");
@@ -17,17 +18,19 @@ list.addEventListener("click", (event) => {
   if (!likeButton) return;
 
   const index = likeButton.dataset.index;
+  const comment = commentsData[index];
 
-  if (commentsData[index]) {
-    if (commentsData[index].isLiked) {
-      commentsData[index].isLiked = false;
-      commentsData[index].likes -= 1;
-    } else {
-      commentsData[index].isLiked = true;
-      commentsData[index].likes += 1;
-    }
+  if (comment.isLikeLoading) return;
+
+  comment.isLikeLoading = true;
+  renderComment();
+
+  delay(2000).then(() => {
+    comment.likes = comment.isLiked ? comment.likes - 1 : comment.likes + 1;
+    comment.isLiked = !comment.isLiked;
+    comment.isLikeLoading = false;
     renderComment();
-  }
+  });
 });
 
 button.addEventListener(`click`, () => {
@@ -40,8 +43,8 @@ button.addEventListener(`click`, () => {
     return;
   }
 
-  button.disablesd = true;
-  button.textContent = "Коммнетарий добовляется ...";
+  button.disabled = true;
+  button.textContent = "Комментарий добавляется ...";
 
   fetch(`https://wedev-api.sky.pro/api/v1/furadeiz/comments`, {
     method: "POST",
@@ -54,7 +57,7 @@ button.addEventListener(`click`, () => {
       inputName.value = "";
       inputComment.value = "";
 
-      loadComment();
+      loadCommentGet();
     })
     .catch((error) => {
       console.error("Ошибка при отправке:", error);
