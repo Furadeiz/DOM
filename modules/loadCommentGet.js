@@ -1,6 +1,10 @@
-// Get зпрос
+// Get запрос
+
+import { upDateCommentData } from "./comments.js";
+import { renderComment } from "./renderComment.js";
+
 export function loadCommentGet() {
-  return fetch(`https://wedev-api.sky.pro/api/v1/furadeiz/comments`)
+  fetch(`https://wedev-api.sky.pro/api/v1/furadeiz/comments`)
     .then((response) => {
       return response.json();
     })
@@ -9,3 +13,4 @@ export function loadCommentGet() {
       renderComment();
     });
 }
+//
