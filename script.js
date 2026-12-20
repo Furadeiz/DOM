@@ -51,17 +51,21 @@ button.addEventListener(`click`, () => {
     body: JSON.stringify({ name, text }),
   })
     .then((response) => {
+      if (!response.ok) {
+        return response.json.then((err) => {
+          throw new Error(err.error || "Ошибка сервера");
+        });
+      }
       return response.json();
     })
     .then(() => {
       inputName.value = "";
       inputComment.value = "";
-
       loadCommentGet();
     })
     .catch((error) => {
       console.error("Ошибка при отправке:", error);
-      alert("Не удалось добавить комментарий");
+      alert("Не удалось добавить комментарий" + error.message);
     })
     .finally(() => {
       button.disabled = false;

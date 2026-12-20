@@ -25,7 +25,7 @@ export const renderComment = () => {
     li.innerHTML = `
         <div class="comment-header" data-index="${index}">
             <div>${sanitizeHTML(comment.author?.name)}</div>
-            <div>${comment.date}</div>
+            <div>${new Date(comment.date).toLocaleString()}</div>
         </div>
         <div class="comment-body">
             <div class="comment-text">${sanitizeHTML(comment.text)}</div>
