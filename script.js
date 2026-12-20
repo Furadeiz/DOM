@@ -62,8 +62,6 @@ button.addEventListener(`click`, () => {
       inputName.value = "";
       inputComment.value = "";
       loadCommentGet();
-
-      loadCommentGet();
     })
     .catch((error) => {
       console.error("Ошибка при отправке:", error);
