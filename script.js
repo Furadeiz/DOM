@@ -2,6 +2,7 @@ import { renderComment } from "./modules/renderComment.js";
 import { commentsData } from "./modules/comments.js";
 import { loadCommentGet } from "./modules/loadCommentGet.js";
 import { delay } from "./modules/delay.js";
+import { clearSavedValues } from "./modules/formState.js";
 
 const button = document.querySelector(".add-form-button");
 const list = document.querySelector(".comments");
@@ -51,21 +52,31 @@ button.addEventListener(`click`, () => {
     body: JSON.stringify({ name, text }),
   })
     .then((response) => {
-      if (!response.ok) {
-        return response.json.then((err) => {
-          throw new Error(err.error || "Ошибка сервера");
-        });
+      if (response.status === 500) {
+        throw new Error("Сервер упал");
+      }
+      if (response.status === 400) {
+        throw new Error("Плохой запрос");
       }
       return response.json();
     })
     .then(() => {
       inputName.value = "";
       inputComment.value = "";
+      clearSavedValues();
       loadCommentGet();
     })
     .catch((error) => {
-      console.error("Ошибка при отправке:", error);
-      alert("Не удалось добавить комментарий" + error.message);
+      if (error.message === "Сервер упал") {
+        alert("Произошла ошибка, попробуйте позже");
+        return;
+      }
+      if (error.message === "Плохой запрос") {
+        alert("Ты сделал ошибку в запросе, исправь данные и попробуй снова");
+        return;
+      }
+      alert("Проверьте подключение к интернету");
+      console.log(error);
     })
     .finally(() => {
       button.disabled = false;
