@@ -44,6 +44,10 @@ button.addEventListener(`click`, () => {
     return;
   }
 
+  if (name.length < 3 || text.length < 3) {
+    alert("Имя и комментарий не должны быть короче 3 символов");
+    return;
+  }
   button.disabled = true;
   button.textContent = "Комментарий добавляется ...";
 
@@ -72,7 +76,7 @@ button.addEventListener(`click`, () => {
         return;
       }
       if (error.message === "Плохой запрос") {
-        alert("Ты сделал ошибку в запросе, исправь данные и попробуй снова");
+        alert("Имя и комментарий не должны быть короче 3 символов");
         return;
       }
       alert("Проверьте подключение к интернету");
