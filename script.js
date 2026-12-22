@@ -4,6 +4,8 @@ import { loadCommentGet } from "./modules/loadCommentGet.js";
 import { delay } from "./modules/delay.js";
 import { clearSavedValues } from "./modules/formState.js";
 
+export const API_URL = "https://wedev-api.sky.pro/api/v2/furadeiz";
+
 const button = document.querySelector(".add-form-button");
 const list = document.querySelector(".comments");
 const inputName = document.querySelector(".add-form-name");
@@ -51,7 +53,7 @@ button.addEventListener(`click`, () => {
   button.disabled = true;
   button.textContent = "Комментарий добавляется ...";
 
-  fetch(`https://wedev-api.sky.pro/api/v1/furadeiz/comments`, {
+  fetch(`https://wedev-api.sky.pro/api/v2/furadeiz`, {
     method: "POST",
     body: JSON.stringify({ name, text }),
   })
